@@ -10,7 +10,7 @@ body { margin:0; }
 a { color:var(--teal); }
 a:focus-visible, button:focus-visible, textarea:focus-visible {outline:3px solid #107b7b;outline-offset:3px}
 .topline { border-bottom:1px solid var(--line); background:#fff; }
-.topline nav { max-width:1340px; margin:auto; padding:.85rem 1.65rem; display:flex; gap:1.35rem; flex-wrap:wrap; }
+.topline > a { max-width:1340px; margin:auto; padding:.85rem 1.65rem; display:flex; gap:1.35rem; flex-wrap:wrap; }
 .topline a { text-decoration:none; font-weight:700; }
 .topline a:hover { text-decoration:underline; }
 main { width:min(1340px,100%); margin:auto; padding:1.6rem 1.65rem 1rem; }
@@ -61,7 +61,7 @@ footer {border-top:1px solid var(--line);margin-top:1.4rem;padding-top:.35rem;co
   .intro {align-items:flex-start;flex-direction:column}
 }
 @media (max-width:520px) {
-  main,.topline nav {padding-left:.8rem;padding-right:.8rem}
+  main,.topline > a {padding-left:.8rem;padding-right:.8rem}
   .figure-card,.review-card {padding:.65rem}
   button,.button {white-space:normal}
 }
