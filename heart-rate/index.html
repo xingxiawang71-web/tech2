@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>运动心率与信号筛查 · 王星霞</title><link rel="stylesheet" href="../assets/portfolio-case.css"></head>
+<body>
+<header class="site-header"><div class="shell top">
+  <a class="brand" href="../index.html">王星霞 · 技术作品集</a>
+  <nav aria-label="作品集导航">
+    <a href="../heart-rate/index.html" aria-current="page">运动心率</a>
+    <a href="../sleep-staging/index.html">睡眠分期</a>
+    <a class="nav-pdf" href="../assets/wearable-signal-portfolio.pdf">PDF</a>
+  </nav>
+</div></header>
+<main class="shell">
+  <section class="hero"><p class="category">运动心率算法实践 · 海康威视</p><h1>运动心率与信号筛查</h1><p>运动时，腕部 PPG 最强的频谱成分可能来自体动。将它与同窗 ACC 频谱和 ECG 参考心率对照，才能判断滤波是否保留了要找的信号。</p>
+    <div class="actions"><a class="button primary" href="demo/index.html">打开公开样例 Demo</a><a class="button" href="#sample">看两个对照窗口</a></div>
+  </section>
+  <section class="case-section" id="sample">
+    <h2>同一条跑步记录，两个不同结果</h2>
+    <p>从公开记录 <code>s3_run</code> 取两个 8 秒窗。ACC 用三轴幅度谱平均，PPG 对照原始谱与 EMA 去基线、带通及 NLMS 后的频谱。虚线是由人工标注的 ECG R 峰间隔换算的心率。</p>
+    <figure class="evidence"><img src="../assets/s3-run-spectra.png" alt="154 秒滤波后主峰接近参考心率，166 秒滤波后第一峰仍远离参考心率"><figcaption>频率乘以 60 后与参考心率并列显示。各条谱独立归一化，可比较峰的位置。</figcaption></figure>
+    <div class="observe">
+      <article><h3>154 s：滤波后主峰接近参考</h3><p>ACC 与原始 PPG 主峰均约在 123 次/分。滤波后主峰约 109 次/分，接近约 110 bpm 的 ECG 参考。</p></article>
+      <article><h3>166 s：仍有更强的干扰峰候选</h3><p>原始 PPG 主峰同样约 123 次/分，滤波后最强峰在约 182 次/分，参考约 114 bpm。这个窗口仍值得人工复核。</p></article>
+    </div>
+  </section>
+  <section class="case-section">
+    <h2>从信号判断到可复核记录</h2>
+    <ul class="steps">
+      <li><h3>对齐与出图</h3><p>按时间对齐 PPG、ACC 与参考心率，共用会话时间轴，保留明显信号缺口。</p></li>
+      <li><h3>筛查与标记</h3><p>对照波形、时频图与参考曲线，框选可疑频带或时段，记录判断依据。</p></li>
+      <li><h3>判定与导出</h3><p>保留人工判定、备注与标记位置，便于交给下一位复核。</p></li>
+    </ul>
+    <div class="actions"><a class="button primary" href="demo/index.html">用跑步样例体验筛查</a></div>
+  </section>
+  <section class="case-section">
+    <h2>我负责的工作</h2><div class="role-note"><p>在既有心率基线上加入 HMM 前向滤波与类别先验校正，复现前沿方法并处理流式预处理约束。通过分层误差分析追查持续高估和低估，再用固定历史先验、替换观测的实验判断逐窗改动如何影响序列输出。开发可视化筛查工具，把异常标记和人工复核接进工作流。</p></div>
+  </section>
+  <section class="case-section source" aria-label="数据及方法来源"><p>数据来源：<a href="https://physionet.org/content/wrist/1.0.0/">PhysioNet · Wrist PPG During Exercise v1.0.0</a>（记录 <code>s3_run</code>，ODC-By 1.0）。参见 <a href="https://doi.org/10.3390/data2010001">Jarchi 与 Casson，Data 2017</a>及 <a href="https://doi.org/10.1038/s44360-026-00096-z">Pollard 等，PhysioNet 平台引用</a>。</p>
+    <p>页面图为公开记录的复现结果。最高谱峰用于诊断，完整心率模型的评估需另设校准、解码和验证协议。</p>
+  </section>
+</main>
+<footer class="footer"><div class="shell"><span>王星霞 · 可穿戴生理信号</span><a href="../index.html">作品集首页</a></div></footer>
+</body></html>

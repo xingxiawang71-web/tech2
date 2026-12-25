@@ -1,0 +1,67 @@
+:root {
+  --ink:#153039; --muted:#455a63; --line:#d5e3e4; --teal:#005f61;
+  --accent:#086a68; --pale:#e7f3f0; --paper:#f4f8f7; --white:#fff;
+  font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); line-height:1.55;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; }
+a { color:var(--teal); }
+a:focus-visible, button:focus-visible, textarea:focus-visible {outline:3px solid #107b7b;outline-offset:3px}
+.topline { border-bottom:1px solid var(--line); background:#fff; }
+.topline nav { max-width:1340px; margin:auto; padding:.85rem 1.65rem; display:flex; gap:1.35rem; flex-wrap:wrap; }
+.topline a { text-decoration:none; font-weight:700; }
+.topline a:hover { text-decoration:underline; }
+main { width:min(1340px,100%); margin:auto; padding:1.6rem 1.65rem 1rem; }
+.intro { display:flex; gap:1rem; align-items:center; justify-content:space-between; }
+.eyebrow { color:var(--accent); font-weight:700; letter-spacing:.055em; font-size:.85rem; margin:0 0 .5rem; }
+h1 { font-size:clamp(1.6rem,4.8vw,2.7rem); letter-spacing:-.02em; line-height:1.2; margin:0; }
+h2 { font-size:1.08rem; line-height:1.35; margin:0; }
+h3 { font-size:.94rem; }
+.intro p:last-child { margin:.65rem 0 0; color:var(--muted); }
+button,.button {
+  display:inline-flex; align-items:center; justify-content:center; padding:.55rem .72rem; border:1px solid var(--line);
+  border-radius:7px; color:var(--ink); background:#fff; font:inherit; font-size:.9rem; font-weight:700;
+  cursor:pointer; text-decoration:none; min-height:39px; white-space:nowrap;
+}
+button:not([disabled]):hover,.button:hover { background:#f0f8f6; border-color:#6c9d9b; }
+button:disabled {opacity:.5;cursor:default}
+button.primary {background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:not([disabled]):hover {background:#044e50;color:#fff}
+button[aria-pressed=true] {background:var(--pale);color:var(--teal);border-color:var(--teal)}
+#box-toggle[aria-pressed=true] {background:#ffebd4;color:#61330d;border-color:#a05d21}
+.sample-section {margin:1.4rem 0 1.05rem}
+.samples {display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:1rem;align-items:start}
+.figure-card,.review-card {border:1px solid var(--line);border-radius:12px;background:#fff;padding:1rem;min-width:0}
+.section-head {display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.summary,.caption {color:var(--muted);font-size:.85rem;margin:.3rem 0}
+.tool-row { margin:.85rem 0;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap }
+.tool-row p { margin:.1rem 0; color:var(--muted);font-size:.82rem; }
+.plot { position:relative; width:100%;overflow:hidden;border:1px solid var(--line);border-radius:8px; }
+.plot img {display:block;width:100%;height:auto}
+.plot canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.plot canvas.active {cursor:crosshair;pointer-events:auto;touch-action:none}
+fieldset { margin:.85rem 0;border:0;padding:0 }
+legend,label { font-size:.88rem;font-weight:700;margin-bottom:.35rem; }
+.decisions {display:flex;flex-wrap:wrap;gap:.3rem}
+textarea { width:100%; padding:.6rem .7rem; resize:vertical; font:inherit; font-size:.88rem; border-radius:7px; border:1px solid #9eb5b7;color:var(--ink) }
+#save-state,.feedback { color:var(--teal); font-size:.8rem }
+#marks { padding-left:1.25rem; margin:.4rem 0 1rem; }
+#marks li {margin:.4rem 0; font-size:.87rem;}
+#marks button { min-height:30px; padding:.1rem .35rem; margin-left:.3rem; font-size:.77rem; }
+#no-marks {color:var(--muted);font-size:.87rem;margin:.4rem 0 1rem}
+.marks-section h3 {margin:.85rem 0 .3rem}
+#advisory { color:#754a1b;background:#fff4e1;border-radius:6px;padding:.55rem .65rem;margin-top:.75rem;font-size:.84rem; }
+.feedback {min-height:1.15rem;margin:.65rem 0 0}
+footer {border-top:1px solid var(--line);margin-top:1.4rem;padding-top:.35rem;color:var(--muted);font-size:.82rem;}
+@media (max-width:900px) {
+  .workspace {grid-template-columns:minmax(0,1fr)}
+  .intro {align-items:flex-start;flex-direction:column}
+}
+@media (max-width:520px) {
+  main,.topline nav {padding-left:.8rem;padding-right:.8rem}
+  .figure-card,.review-card {padding:.65rem}
+  button,.button {white-space:normal}
+}

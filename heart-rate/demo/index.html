@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>运动心率信号筛查 Demo</title>
+<link rel="stylesheet" href="assets/demo.css">
+<script src="assets/sessions.js" defer></script>
+<script src="assets/demo.js" defer></script>
+</head>
+<body>
+<header class="topline">
+  <nav aria-label="作品集导航"><a href="../index.html">运动心率案例</a><a href="../../index.html">作品集首页</a></nav>
+</header>
+<main>
+  <header class="intro">
+    <div>
+      <p class="eyebrow">公开样例 · PhysioNet</p>
+      <h1>运动心率信号筛查 Demo</h1>
+      <p>同步检查腕部 PPG、三轴 ACC 与胸部 ECG 参考心率。框选可疑片段，记录判断并下载筛查记录。</p>
+    </div>
+    <button type="button" class="primary" id="export">下载筛查记录</button>
+  </header>
+  <section aria-labelledby="sample-title" class="sample-section">
+    <h2 id="sample-title">选择运动样例</h2>
+    <div class="samples" id="samples"></div>
+  </section>
+  <div class="workspace">
+    <section class="figure-card" aria-labelledby="preview-title">
+      <div class="section-head">
+        <div><h2 id="preview-title">五联诊断图</h2><p class="summary" id="summary"></p></div>
+        <a class="button" id="raw-link" target="_blank" rel="noopener">放大原图</a>
+      </div>
+      <div class="tool-row">
+        <button type="button" class="primary" id="box-toggle" aria-pressed="false">框选片段</button>
+        <button type="button" id="sample-mark">标记示例片段</button>
+        <button type="button" id="undo" disabled>撤销上个标记</button>
+        <p id="mark-help">开启框选后，在图中拖动标记时间区间。按 Esc 可退出框选。</p>
+      </div>
+      <div class="plot" id="plot">
+        <img id="chart" alt="">
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+      <p class="caption">图中信号为公开记录的离线预渲染结果。可在两张 PPG 时频图上用同一时间坐标复核谱峰变化。</p>
+    </section>
+    <aside class="review-card" aria-labelledby="review-title">
+      <div class="section-head"><h2 id="review-title">筛查记录</h2><span id="save-state"></span></div>
+      <div id="advisory" hidden></div>
+      <fieldset>
+        <legend>可用性判定</legend>
+        <div id="decisions" class="decisions">
+          <button type="button" data-status="pending" aria-pressed="true">待复核</button>
+          <button type="button" data-status="accepted" aria-pressed="false">可用</button>
+          <button type="button" data-status="flagged" aria-pressed="false">需排查</button>
+        </div>
+      </fieldset>
+      <label for="memo">复核备注</label>
+      <textarea id="memo" rows="4" maxlength="1000" placeholder="例如：复核 154 s 附近的运动峰与参考心率。"></textarea>
+      <section aria-labelledby="annotations-title" class="marks-section">
+        <h3 id="annotations-title">标记片段</h3>
+        <p id="no-marks">当前尚未标记。</p>
+        <ol id="marks"></ol>
+      </section>
+      <p class="caption">网页演示可标记、撤销、备注和导出 JSON。所填内容保存在当前浏览器，适合练习筛查流程。</p>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+  <footer>
+    <p><strong>数据来源</strong>　Wrist PPG During Exercise v1.0.0，公开记录 s3_run、s3_walk、s3_low_resistance_bike。ECG 参考心率由相邻 R 峰间隔换算。</p>
+    <p><strong>署名与许可</strong>　Delaram Jarchi、Alexander J. Casson，<i>Data</i> 2017, 2(1), 1。数据按 ODC-By 1.0 署名使用。<a href="https://physionet.org/content/wrist/1.0.0/">PhysioNet 数据集</a> · <a href="https://doi.org/10.3390/data2010001">原始论文</a> · <a href="https://doi.org/10.1038/s44360-026-00096-z">PhysioNet 平台引用</a></p>
+  </footer>
+</main>
+</body>
+</html>
